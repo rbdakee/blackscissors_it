@@ -1,0 +1,35 @@
+[
+  {
+    "id": "rev-alessandro",
+    "author": "Alessandro D.",
+    "rating": 5,
+    "textIt": "Mi taglio qui da otto anni. Marco è uno che ascolta davvero, e poi fa esattamente quello che serve. Salone con un'anima, non un franchising qualunque.",
+    "textEn": "I've been getting my hair cut here for eight years. Marco really listens, then does exactly what's needed. A salon with a soul, not just another franchise.",
+    "source": "manual",
+    "date": "2026-03",
+    "published": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "rev-elena",
+    "author": "Elena B.",
+    "rating": 5,
+    "textIt": "Balayage perfetto, Giulia ha capito subito cosa volevo. Quattro ore passate piacevolmente, musica giusta, caffè giusto. Il risultato è migliore di quello che avevo in testa.",
+    "textEn": "Perfect balayage — Giulia understood right away what I wanted. Four hours that flew by, right music, right coffee. The result was better than what I had in mind.",
+    "source": "google",
+    "date": "2026-02",
+    "published": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "rev-marco-p",
+    "author": "Marco P.",
+    "rating": 5,
+    "textIt": "Atmosfera bellissima, sembra di entrare in un film. Ma soprattutto: bravi. Il fade è preciso, la barba modellata bene. Tornerò sicuramente.",
+    "textEn": "Beautiful atmosphere, like stepping into a film. But above all: they're good. The fade is precise, the beard well shaped. I'll definitely be back.",
+    "source": "google",
+    "date": "2026-01",
+    "published": true,
+    "sortOrder": 3
+  }
+]

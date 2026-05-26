@@ -1,0 +1,13 @@
+{
+  "bookCta": "Book now",
+  "brandName": "Black Scissors",
+  "tagline": "Since 2008",
+  "menu": {
+    "about": "Salon",
+    "services": "Services",
+    "team": "Team",
+    "gallery": "Work",
+    "reviews": "Reviews",
+    "location": "Contact"
+  }
+}

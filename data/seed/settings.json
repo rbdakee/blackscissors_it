@@ -1,0 +1,26 @@
+{
+  "leadTimeMin": 120,
+  "slotStepMin": 15,
+  "bufferMin": 0,
+  "maxAdvanceDays": 30,
+  "minCancelHours": 3,
+  "timezone": "Europe/Rome",
+  "contacts": {
+    "phone": "+39 000 000 0000",
+    "whatsapp": "",
+    "instagram": "@blackscissors_castellanza",
+    "email": "ciao@blackscissors.it",
+    "address": "Piazza Castegnate 6, 21053 Castellanza (VA), Italia",
+    "mapsUrl": "https://maps.google.com/?q=Piazza+Castegnate+6+Castellanza"
+  },
+  "reviewsGoogleUrl": "https://maps.app.goo.gl/eYnsK385hJJofQKw5",
+  "openingHours": [
+    { "weekday": 1, "start": "", "end": "", "closed": true },
+    { "weekday": 2, "start": "09:00", "end": "19:00", "closed": false },
+    { "weekday": 3, "start": "09:00", "end": "19:00", "closed": false },
+    { "weekday": 4, "start": "09:00", "end": "20:00", "closed": false },
+    { "weekday": 5, "start": "09:00", "end": "20:00", "closed": false },
+    { "weekday": 6, "start": "08:30", "end": "18:00", "closed": false },
+    { "weekday": 0, "start": "", "end": "", "closed": true }
+  ]
+}

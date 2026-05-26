@@ -1,0 +1,86 @@
+[
+  {
+    "id": "marco",
+    "name": "Marco R.",
+    "slug": "marco",
+    "specializationIt": "Founder · barber",
+    "specializationEn": "Founder · barber",
+    "bioIt": "Fade, scissor-work classico, barba a rasoio. Apre il salone nel 2008.",
+    "bioEn": "Fades, classic scissor work, razor beard. Opened the shop in 2008.",
+    "photoUrl": "",
+    "googleCalendarId": "dev-marco",
+    "calendarConnected": true,
+    "workingHours": [
+      { "weekday": 2, "start": "09:00", "end": "19:00" },
+      { "weekday": 3, "start": "09:00", "end": "19:00" },
+      { "weekday": 4, "start": "09:00", "end": "20:00" },
+      { "weekday": 5, "start": "09:00", "end": "20:00" },
+      { "weekday": 6, "start": "08:30", "end": "18:00" }
+    ],
+    "active": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "giulia",
+    "name": "Giulia M.",
+    "slug": "giulia",
+    "specializationIt": "Colorist",
+    "specializationEn": "Colorist",
+    "bioIt": "Balayage, platino, biondi freddi. Sei anni alla scuola di colore Milano.",
+    "bioEn": "Balayage, platinum, cool blondes. Six years at the Milan colour school.",
+    "photoUrl": "",
+    "googleCalendarId": "dev-giulia",
+    "calendarConnected": true,
+    "workingHours": [
+      { "weekday": 2, "start": "09:00", "end": "19:00" },
+      { "weekday": 3, "start": "09:00", "end": "19:00" },
+      { "weekday": 4, "start": "09:00", "end": "20:00" },
+      { "weekday": 5, "start": "09:00", "end": "20:00" },
+      { "weekday": 6, "start": "08:30", "end": "18:00" }
+    ],
+    "active": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "luca",
+    "name": "Luca B.",
+    "slug": "luca",
+    "specializationIt": "Barber · stylist",
+    "specializationEn": "Barber · stylist",
+    "bioIt": "Tagli texture, undercut, rasatura tradizionale. Mano leggera, ironia pesante.",
+    "bioEn": "Texture cuts, undercut, traditional shave. Light hands, heavy humour.",
+    "photoUrl": "",
+    "googleCalendarId": "dev-luca",
+    "calendarConnected": true,
+    "workingHours": [
+      { "weekday": 2, "start": "09:00", "end": "19:00" },
+      { "weekday": 3, "start": "09:00", "end": "19:00" },
+      { "weekday": 4, "start": "09:00", "end": "20:00" },
+      { "weekday": 5, "start": "09:00", "end": "20:00" },
+      { "weekday": 6, "start": "08:30", "end": "18:00" }
+    ],
+    "active": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "sara",
+    "name": "Sara C.",
+    "slug": "sara",
+    "specializationIt": "Hair stylist",
+    "specializationEn": "Hair stylist",
+    "bioIt": "Tagli donna, pieghe editoriali, raccolti per eventi e shooting.",
+    "bioEn": "Women's cuts, editorial blow-dries, updos for events and shoots.",
+    "photoUrl": "",
+    "googleCalendarId": "dev-sara",
+    "calendarConnected": true,
+    "workingHours": [
+      { "weekday": 2, "start": "09:00", "end": "19:00" },
+      { "weekday": 3, "start": "09:00", "end": "19:00" },
+      { "weekday": 4, "start": "09:00", "end": "20:00" },
+      { "weekday": 5, "start": "09:00", "end": "20:00" },
+      { "weekday": 6, "start": "08:30", "end": "18:00" }
+    ],
+    "active": true,
+    "sortOrder": 4
+  }
+]
