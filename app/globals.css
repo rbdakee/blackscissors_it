@@ -127,7 +127,7 @@
   .marquee{background:var(--red);color:var(--cream);padding:14px 0;overflow:hidden;border-top:1px solid var(--red-deep);border-bottom:1px solid var(--red-deep)}
   .marquee-track{display:flex;gap:60px;animation:scroll 38s linear infinite;white-space:nowrap;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.32em;text-transform:uppercase;font-size:14px}
   .marquee-track span{display:inline-flex;align-items:center;gap:60px}
-  .marquee-track span::after{content:"âœ¦";color:rgba(236,230,218,.7);margin-left:60px}
+  .marquee-track span::after{content:"\2726";color:rgba(236,230,218,.7);margin-left:60px}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ===== Section base ===== */
@@ -238,7 +238,7 @@
   .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   @media (max-width:900px){.reviews-grid{grid-template-columns:1fr}}
   .review{padding:28px 26px;border:1px solid var(--line);background:var(--bg-elevated);display:flex;flex-direction:column;gap:14px;position:relative}
-  .review::before{content:"â€œ";position:absolute;top:-26px;right:18px;font-family:"Caveat",cursive;font-size:120px;color:var(--red);opacity:.5;line-height:1}
+  .review::before{content:"\201C";position:absolute;top:-26px;right:18px;font-family:"Caveat",cursive;font-size:120px;color:var(--red);opacity:.5;line-height:1}
   .review .stars{color:var(--red-bright);letter-spacing:.16em;font-size:14px}
   .review p{font-size:15px;line-height:1.6;color:var(--cream);text-wrap:pretty}
   .review .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
@@ -344,7 +344,7 @@
   .checkbox{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--cream-dim);line-height:1.5}
   .checkbox input{appearance:none;width:18px;height:18px;border:1px solid var(--cream-dim);background:transparent;cursor:pointer;flex:none;margin-top:1px;position:relative}
   .checkbox input:checked{background:var(--red);border-color:var(--red)}
-  .checkbox input:checked::after{content:"âœ“";position:absolute;color:var(--cream);font-size:13px;left:3px;top:-2px;font-weight:700}
+  .checkbox input:checked::after{content:"\2713";position:absolute;color:var(--cream);font-size:13px;left:3px;top:-2px;font-weight:700}
 
   /* Done screen */
   .done-screen{text-align:center;padding:24px 8px}

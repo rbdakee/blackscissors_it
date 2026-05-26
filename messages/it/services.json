@@ -1,0 +1,14 @@
+{
+  "num": "02 — Listino",
+  "title": "Servizi",
+  "titleAccent": "& prezzi.",
+  "intro": "Prezzi indicativi. La durata include il consulto. Capelli molto lunghi o trattamenti tecnici: piccolo sovrapprezzo, sempre comunicato prima.",
+  "colUomo": "Uomo",
+  "colUomoSub": "Tagli, fade, barba",
+  "colDonna": "Donna",
+  "colDonnaSub": "Taglio, colore, styling",
+  "priceFrom": "da",
+  "footText": "Non sai cosa scegliere? Vieni a fare un consulto gratuito — dieci minuti, un caffè, e parliamo di cosa funziona davvero sui tuoi capelli.",
+  "footCta": "Prenota un consulto →",
+  "bookAria": "Prenota: {name}"
+}

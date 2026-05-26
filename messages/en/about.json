@@ -1,0 +1,25 @@
+{
+  "sectionNum": "01 — The salon",
+  "photoAlt": "Salon interior — Esso column, barber chairs, HOTEL sign",
+  "badge": "Castellanza VA",
+  "stampBig": "2008",
+  "stampSince": "Since",
+  "eyebrow": "About us",
+  "title": "One garage, two pairs of scissors, <red>zero compromises.</red>",
+  "paragraph1": "Black Scissors was born in 2008 in Castellanza as a countercurrent project: a unisex salon with the soul of a '60s garage. Concrete, warm neon, Vespas and chrome. No fake gold mirrors, no pretence.",
+  "paragraph2": "We put the same care into a precise fade and a six-hour balayage. The cut is decided together, in front of the mirror, with good light and a real conversation. Then it gets done, properly.",
+  "usps": {
+    "unisex": {
+      "title": "Unisex salon, two souls",
+      "text": "Masters specialised in men's grooming and women's colour. All under the same roof."
+    },
+    "experience": {
+      "title": "Eighteen years of hands-on craft",
+      "text": "Since 2008, over 40,000 heads. Skill can't be bought: it's earned, one head at a time."
+    },
+    "products": {
+      "title": "Professional products",
+      "text": "Independent Italian brands for colour, care and finish. No fluff, no paid sponsors."
+    }
+  }
+}

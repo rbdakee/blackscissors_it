@@ -1,0 +1,16 @@
+{
+  "num": "04 — Work",
+  "title": "We show, we don't promise.",
+  "instagram": "See all on Instagram →",
+  "tiles": {
+    "g1": { "tag": "Balayage · Giulia", "alt": "Long-hair balayage" },
+    "g2": { "tag": "Interior", "alt": "Salon interior" },
+    "g3": { "tag": "Texture · Luca", "alt": "Men's texture cut" },
+    "g4": { "tag": "Platinum · Giulia", "alt": "Platinum" },
+    "g5": { "tag": "Fade · Marco", "alt": "Fade detail" },
+    "g6": { "tag": "Colour · Sara", "alt": "Red colour" },
+    "g7": { "tag": "Interior", "alt": "Vintage chandelier" },
+    "g8": { "tag": "Window", "alt": "Vintage Fiat in the window" },
+    "g9": { "tag": "Atmosphere", "alt": "Martini sign" }
+  }
+}

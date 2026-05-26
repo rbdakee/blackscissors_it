@@ -1,0 +1,16 @@
+{
+  "num": "04 — Lavori",
+  "title": "Mostre, non promesse.",
+  "instagram": "Vedi tutti su Instagram →",
+  "tiles": {
+    "g1": { "tag": "Balayage · Giulia", "alt": "Balayage capelli lunghi" },
+    "g2": { "tag": "Interno", "alt": "Interno salone" },
+    "g3": { "tag": "Texture · Luca", "alt": "Taglio uomo texture" },
+    "g4": { "tag": "Platino · Giulia", "alt": "Platino" },
+    "g5": { "tag": "Fade · Marco", "alt": "Dettaglio fade" },
+    "g6": { "tag": "Colore · Sara", "alt": "Colore rosso" },
+    "g7": { "tag": "Interno", "alt": "Lampadario vintage" },
+    "g8": { "tag": "Vetrina", "alt": "Fiat vintage in vetrina" },
+    "g9": { "tag": "Atmosfera", "alt": "Insegna Martini" }
+  }
+}

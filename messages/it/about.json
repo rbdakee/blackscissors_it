@@ -1,0 +1,25 @@
+{
+  "sectionNum": "01 — Il salone",
+  "photoAlt": "Interno del salone — colonna Esso, sedie barbiere, insegna HOTEL",
+  "badge": "Castellanza VA",
+  "stampBig": "2008",
+  "stampSince": "Dal",
+  "eyebrow": "Chi siamo",
+  "title": "Un garage, due forbici, <red>zero compromessi.</red>",
+  "paragraph1": "Black Scissors è nato nel 2008 a Castellanza come progetto controcorrente: un salone unisex con l'anima di un'autorimessa anni '60. Cemento, neon caldi, Vespe e cromature. Niente specchi finti d'oro, niente pretese.",
+  "paragraph2": "Lavoriamo con la stessa cura su un fade preciso e su un balayage di sei ore. Il taglio si decide insieme, davanti allo specchio, con una buona luce e una conversazione vera. Poi si fa, bene.",
+  "usps": {
+    "unisex": {
+      "title": "Salone unisex, due anime",
+      "text": "Maestri specializzati nel groom maschile e nel colore donna. Tutti sotto lo stesso tetto."
+    },
+    "experience": {
+      "title": "Diciotto anni di mano",
+      "text": "Dal 2008, oltre 40.000 teste. La pratica non si compra: si fa, una alla volta."
+    },
+    "products": {
+      "title": "Prodotti professionali",
+      "text": "Marchi italiani indipendenti per colore, cura e finish. Niente fuffa, niente sponsor pagati."
+    }
+  }
+}

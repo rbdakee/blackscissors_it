@@ -1,0 +1,27 @@
+{
+  "brandAlt": "Black Scissors",
+  "blurb": "Unisex barbershop since 2008. Castellanza (VA), Italy. Cuts, colour, beard — done properly.",
+  "navHeading": "Navigation",
+  "nav": {
+    "about": "The salon",
+    "services": "Services & prices",
+    "team": "Masters",
+    "gallery": "Work",
+    "reviews": "Reviews"
+  },
+  "servicesHeading": "Services",
+  "services": {
+    "cutMen": "Men's cut",
+    "fade": "Fade · undercut",
+    "beard": "Razor beard",
+    "balayage": "Balayage",
+    "colorWomen": "Women's colour"
+  },
+  "contactsHeading": "Contact",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "copyright": "© 2008 — 2026 Black Scissors · VAT 00000000000",
+  "privacy": "Privacy",
+  "cookie": "Cookie",
+  "careers": "Work with us"
+}

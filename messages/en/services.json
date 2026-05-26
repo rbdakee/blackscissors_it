@@ -1,0 +1,14 @@
+{
+  "num": "02 — Menu",
+  "title": "Services",
+  "titleAccent": "& prices.",
+  "intro": "Indicative prices. Duration includes the consultation. Very long hair or technical treatments: a small surcharge, always agreed beforehand.",
+  "colUomo": "Men",
+  "colUomoSub": "Cuts, fades, beard",
+  "colDonna": "Women",
+  "colDonnaSub": "Cut, colour, styling",
+  "priceFrom": "from",
+  "footText": "Not sure what to pick? Come in for a free consultation — ten minutes, a coffee, and we talk about what really works for your hair.",
+  "footCta": "Book a consultation →",
+  "bookAria": "Book: {name}"
+}

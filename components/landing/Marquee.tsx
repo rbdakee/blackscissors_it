@@ -1,14 +1,18 @@
-// STUB (WP-C): красная бегущая строка с услугами (см. .marquee в globals.css).
-export function Marquee() {
+import { getTranslations } from 'next-intl/server';
+
+export async function Marquee() {
+  const t = await getTranslations('marquee');
+  const words = t.raw('words') as string[];
+
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">
-        <span>Taglio uomo</span>
-        <span>Balayage</span>
-        <span>Barba e rasatura</span>
-        <span>Colore donna</span>
-        <span>Fade · undercut</span>
-        <span>Platino</span>
+        {words.map((word, i) => (
+          <span key={`a-${i}`}>{word}</span>
+        ))}
+        {words.map((word, i) => (
+          <span key={`b-${i}`}>{word}</span>
+        ))}
       </div>
     </div>
   );

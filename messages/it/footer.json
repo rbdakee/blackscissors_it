@@ -1,0 +1,27 @@
+{
+  "brandAlt": "Black Scissors",
+  "blurb": "Parrucchiere unisex dal 2008. Castellanza (VA), Italia. Tagli, colore, barba — fatti come si deve.",
+  "navHeading": "Navigazione",
+  "nav": {
+    "about": "Il salone",
+    "services": "Servizi e prezzi",
+    "team": "Maestri",
+    "gallery": "Lavori",
+    "reviews": "Recensioni"
+  },
+  "servicesHeading": "Servizi",
+  "services": {
+    "cutMen": "Taglio uomo",
+    "fade": "Fade · undercut",
+    "beard": "Barba a rasoio",
+    "balayage": "Balayage",
+    "colorWomen": "Colore donna"
+  },
+  "contactsHeading": "Contatti",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "copyright": "© 2008 — 2026 Black Scissors · P. IVA 00000000000",
+  "privacy": "Privacy",
+  "cookie": "Cookie",
+  "careers": "Lavora con noi"
+}
