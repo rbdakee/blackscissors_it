@@ -1,0 +1,65 @@
+{
+  "eyebrow": "Gestione prenotazione",
+  "title": "La tua prenotazione",
+  "loading": "Carico la tua prenotazione…",
+  "backHome": "Torna alla home",
+  "callUs": "Chiamaci",
+  "dow": ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
+  "mon": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+  "details": {
+    "service": "Servizio",
+    "barber": "Maestro",
+    "when": "Quando",
+    "duration": "Durata",
+    "where": "Dove",
+    "status": "Stato",
+    "name": "A nome di"
+  },
+  "status": {
+    "confirmed": "Confermata",
+    "cancelled": "Annullata"
+  },
+  "durationMin": "{min} min",
+  "durationHour": "{h} h",
+  "actions": {
+    "cancel": "Annulla",
+    "reschedule": "Sposta"
+  },
+  "tooLate": {
+    "title": "Modifica online non disponibile",
+    "body": "È troppo tardi per modificare la prenotazione online. Chiamaci e sistemiamo tutto al volo.",
+    "cta": "Chiama il salone"
+  },
+  "cancel": {
+    "confirmTitle": "Vuoi annullare la prenotazione?",
+    "confirmBody": "Liberi subito lo slot. Potrai sempre prenotare di nuovo quando vuoi.",
+    "confirmYes": "Sì, annulla",
+    "confirmNo": "No, torna indietro",
+    "working": "Annullo…",
+    "doneTitle": "Prenotazione annullata",
+    "doneScript": "Ci dispiace mancarti.",
+    "doneBody": "Lo slot è di nuovo libero. Ti aspettiamo: prenota quando vuoi.",
+    "rebook": "Prenota di nuovo"
+  },
+  "reschedule": {
+    "title": "Scegli il nuovo orario",
+    "pickDay": "Scegli il giorno",
+    "pickTime": "Scegli l'ora",
+    "loadingSlots": "Cerco gli orari liberi…",
+    "noSlots": "Nessun orario libero in questo giorno. Prova un altro giorno.",
+    "slotsError": "Non riesco a caricare gli orari. Riprova.",
+    "slotTaken": "Quell'orario è stato appena preso. Scegli un altro slot.",
+    "confirm": "Conferma il nuovo orario",
+    "working": "Sposto…",
+    "back": "Annulla la modifica",
+    "doneTitle": "Prenotazione spostata",
+    "doneScript": "Ci vediamo presto.",
+    "doneBody": "Abbiamo aggiornato il tuo appuntamento. Trovi il nuovo orario qui sotto."
+  },
+  "invalid": {
+    "title": "Link non valido o scaduto",
+    "body": "Questo link di gestione non è più valido. Se hai bisogno di modificare la prenotazione, chiamaci.",
+    "noToken": "Manca il codice della prenotazione nel link."
+  },
+  "genericError": "Qualcosa è andato storto. Riprova o chiamaci."
+}

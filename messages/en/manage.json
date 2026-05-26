@@ -1,0 +1,65 @@
+{
+  "eyebrow": "Manage booking",
+  "title": "Your booking",
+  "loading": "Loading your booking…",
+  "backHome": "Back to home",
+  "callUs": "Call us",
+  "dow": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "details": {
+    "service": "Service",
+    "barber": "Stylist",
+    "when": "When",
+    "duration": "Duration",
+    "where": "Where",
+    "status": "Status",
+    "name": "Booked by"
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled"
+  },
+  "durationMin": "{min} min",
+  "durationHour": "{h} h",
+  "actions": {
+    "cancel": "Cancel",
+    "reschedule": "Reschedule"
+  },
+  "tooLate": {
+    "title": "Online changes unavailable",
+    "body": "It's too late to change this booking online. Give us a call and we'll sort it out right away.",
+    "cta": "Call the salon"
+  },
+  "cancel": {
+    "confirmTitle": "Cancel this booking?",
+    "confirmBody": "This frees up the slot straight away. You can always book again whenever you like.",
+    "confirmYes": "Yes, cancel",
+    "confirmNo": "No, go back",
+    "working": "Cancelling…",
+    "doneTitle": "Booking cancelled",
+    "doneScript": "Sorry to miss you.",
+    "doneBody": "The slot is free again. We'd love to see you: book whenever you like.",
+    "rebook": "Book again"
+  },
+  "reschedule": {
+    "title": "Pick your new time",
+    "pickDay": "Pick a day",
+    "pickTime": "Pick a time",
+    "loadingSlots": "Finding open times…",
+    "noSlots": "No open times on this day. Try another day.",
+    "slotsError": "Couldn't load the times. Please try again.",
+    "slotTaken": "That time was just taken. Please pick another slot.",
+    "confirm": "Confirm new time",
+    "working": "Rescheduling…",
+    "back": "Cancel change",
+    "doneTitle": "Booking rescheduled",
+    "doneScript": "See you soon.",
+    "doneBody": "We've updated your appointment. You'll find the new time below."
+  },
+  "invalid": {
+    "title": "Link invalid or expired",
+    "body": "This management link is no longer valid. If you need to change your booking, give us a call.",
+    "noToken": "The booking code is missing from this link."
+  },
+  "genericError": "Something went wrong. Please try again or call us."
+}
