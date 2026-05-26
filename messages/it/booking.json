@@ -1,0 +1,80 @@
+{
+  "title": "Prenota",
+  "titleSub": "online · 60 secondi",
+  "close": "Chiudi",
+  "steps": {
+    "service": "Servizio",
+    "barber": "Operatore",
+    "date": "Data",
+    "time": "Ora",
+    "details": "Dati",
+    "done": "Fatto"
+  },
+  "summaryStep": "Step {step} di 6",
+  "back": "← Indietro",
+  "next": "Avanti →",
+  "confirm": "Conferma prenotazione →",
+  "dow": ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
+  "mon": ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"],
+  "service": {
+    "heading": "Scegli il servizio",
+    "priceFrom": "da €{price}",
+    "price": "€{price}"
+  },
+  "barber": {
+    "heading": "Scegli il maestro",
+    "anyName": "Qualsiasi maestro",
+    "anyDesc": "Ti assegniamo al primo disponibile",
+    "anyTag": "Più rapido"
+  },
+  "date": {
+    "heading": "Scegli il giorno",
+    "note": "I prossimi {days} giorni sono mostrati; per date più avanti scrivici su WhatsApp.",
+    "closedNote": "I giorni di chiusura sono disattivati."
+  },
+  "time": {
+    "heading": "Scegli l'ora — {date}",
+    "loading": "Carico le disponibilità…",
+    "empty": "Nessun orario libero in questo giorno. Prova un'altra data.",
+    "error": "Impossibile caricare le disponibilità. Riprova.",
+    "retry": "Riprova"
+  },
+  "details": {
+    "heading": "I tuoi dati",
+    "name": "Nome*",
+    "namePlaceholder": "Mario Rossi",
+    "email": "E-mail*",
+    "emailPlaceholder": "tu@email.it",
+    "phone": "Telefono (consigliato)",
+    "phonePlaceholder": "+39 ...",
+    "comment": "Note per il maestro",
+    "commentPlaceholder": "Es. capelli molto lunghi, prima volta da voi...",
+    "consent": "Ho letto e accetto l'informativa privacy e acconsento al trattamento dei miei dati per la gestione della prenotazione.",
+    "consentLink": "informativa privacy",
+    "errName": "Inserisci il tuo nome.",
+    "errEmail": "Inserisci un'e-mail valida.",
+    "errConsent": "Devi accettare l'informativa privacy.",
+    "submitting": "Invio in corso…",
+    "slotTaken": "Spiacenti, questo orario è appena stato preso. Scegli un altro slot.",
+    "generic": "Qualcosa è andato storto. Riprova."
+  },
+  "done": {
+    "heading": "Prenotazione confermata",
+    "script": "Ci vediamo presto.",
+    "emailedTo": "Abbiamo inviato la conferma a {email}. Trovi anche il file .ics per il calendario.",
+    "yourEmail": "la tua e-mail",
+    "service": "Servizio",
+    "barber": "Maestro",
+    "any": "Qualsiasi",
+    "when": "Quando",
+    "duration": "Durata",
+    "durationMin": "{min} min",
+    "total": "Totale",
+    "where": "Dove",
+    "ics": "Scarica .ics",
+    "map": "Apri mappa",
+    "manage": "Gestisci prenotazione",
+    "doneBtn": "Fatto"
+  },
+  "icsTitle": "Black Scissors — {service}"
+}

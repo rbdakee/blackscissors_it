@@ -1,0 +1,80 @@
+{
+  "title": "Book",
+  "titleSub": "online · 60 seconds",
+  "close": "Close",
+  "steps": {
+    "service": "Service",
+    "barber": "Barber",
+    "date": "Date",
+    "time": "Time",
+    "details": "Details",
+    "done": "Done"
+  },
+  "summaryStep": "Step {step} of 6",
+  "back": "← Back",
+  "next": "Next →",
+  "confirm": "Confirm booking →",
+  "dow": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "service": {
+    "heading": "Choose your service",
+    "priceFrom": "from €{price}",
+    "price": "€{price}"
+  },
+  "barber": {
+    "heading": "Choose your barber",
+    "anyName": "Any master",
+    "anyDesc": "We'll assign the first available",
+    "anyTag": "Fastest"
+  },
+  "date": {
+    "heading": "Choose your day",
+    "note": "The next {days} days are shown; for later dates message us on WhatsApp.",
+    "closedNote": "Closed days are disabled."
+  },
+  "time": {
+    "heading": "Choose your time — {date}",
+    "loading": "Loading availability…",
+    "empty": "No free times on this day. Try another date.",
+    "error": "Could not load availability. Please retry.",
+    "retry": "Retry"
+  },
+  "details": {
+    "heading": "Your details",
+    "name": "Name*",
+    "namePlaceholder": "John Smith",
+    "email": "E-mail*",
+    "emailPlaceholder": "you@email.com",
+    "phone": "Phone (recommended)",
+    "phonePlaceholder": "+39 ...",
+    "comment": "Notes for the barber",
+    "commentPlaceholder": "E.g. very long hair, first time here...",
+    "consent": "I have read and accept the privacy policy and consent to the processing of my data to manage the booking.",
+    "consentLink": "privacy policy",
+    "errName": "Please enter your name.",
+    "errEmail": "Please enter a valid e-mail.",
+    "errConsent": "You must accept the privacy policy.",
+    "submitting": "Sending…",
+    "slotTaken": "Sorry, this slot was just taken. Please pick another time.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "done": {
+    "heading": "Booking confirmed",
+    "script": "See you soon.",
+    "emailedTo": "We've sent the confirmation to {email}. You'll also find the .ics calendar file.",
+    "yourEmail": "your e-mail",
+    "service": "Service",
+    "barber": "Barber",
+    "any": "Any",
+    "when": "When",
+    "duration": "Duration",
+    "durationMin": "{min} min",
+    "total": "Total",
+    "where": "Where",
+    "ics": "Download .ics",
+    "map": "Open map",
+    "manage": "Manage booking",
+    "doneBtn": "Done"
+  },
+  "icsTitle": "Black Scissors — {service}"
+}

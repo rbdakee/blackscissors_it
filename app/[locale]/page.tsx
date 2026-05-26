@@ -1,5 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
+import { getStore } from '@/lib/store';
 import { BookingProvider } from '@/components/booking/BookingProvider';
+import type { BookingCatalog } from '@/components/booking/BookingProvider';
 import { BookingModal } from '@/components/booking/BookingModal';
 import { TopBar } from '@/components/landing/TopBar';
 import { Nav } from '@/components/landing/Nav';
@@ -24,8 +26,29 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const store = getStore();
+  const [services, barbers, settings] = await Promise.all([
+    store.getServices(),
+    store.getBarbers(),
+    store.getSettings(),
+  ]);
+
+  const catalog: BookingCatalog = {
+    services,
+    barbers,
+    settings: {
+      slotStepMin: settings.slotStepMin,
+      leadTimeMin: settings.leadTimeMin,
+      maxAdvanceDays: settings.maxAdvanceDays,
+      minCancelHours: settings.minCancelHours,
+      timezone: settings.timezone,
+      openingHours: settings.openingHours,
+      contacts: { mapsUrl: settings.contacts.mapsUrl, address: settings.contacts.address },
+    },
+  };
+
   return (
-    <BookingProvider>
+    <BookingProvider catalog={catalog}>
       <TopBar />
       <Nav />
       <main>
