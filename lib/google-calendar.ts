@@ -33,10 +33,42 @@ interface BusyInterval {
   end: string;
 }
 
-const isMock = !process.env.GOOGLE_SA_CLIENT_EMAIL || !process.env.GOOGLE_SA_PRIVATE_KEY;
 const DB_PATH = join(process.cwd(), 'data', 'dev-bookings.json');
 const CAL_TZ = process.env.GOOGLE_CALENDAR_TIMEZONE || 'Europe/Rome';
 const SITE_SOURCE = 'blackscissors-site';
+
+/**
+ * Креды service account из ENV. Поддерживаются два варианта:
+ *  1) GOOGLE_SA_JSON — весь JSON-ключ файла одним полем (удобно для Vercel).
+ *  2) GOOGLE_SA_CLIENT_EMAIL + GOOGLE_SA_PRIVATE_KEY — раздельно (legacy).
+ *  Возвращает null если не настроено — тогда работаем в mock-режиме.
+ */
+function getServiceAccountCreds(): { client_email: string; private_key: string } | null {
+  const raw = process.env.GOOGLE_SA_JSON;
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as { client_email?: string; private_key?: string };
+      if (parsed.client_email && parsed.private_key) {
+        return {
+          client_email: parsed.client_email,
+          // JSON.parse уже превратил "\n" в реальные переносы — replace на всякий случай (no-op если уже ок).
+          private_key: parsed.private_key.replace(/\\n/g, '\n'),
+        };
+      }
+    } catch (err) {
+      console.error('[google-calendar] failed to parse GOOGLE_SA_JSON:', err);
+    }
+  }
+  const email = process.env.GOOGLE_SA_CLIENT_EMAIL;
+  const key = process.env.GOOGLE_SA_PRIVATE_KEY;
+  if (email && key) {
+    return { client_email: email, private_key: key.replace(/\\n/g, '\n') };
+  }
+  return null;
+}
+
+const saCreds = getServiceAccountCreds();
+const isMock = !saCreds;
 
 /** Полная запись события для управления броней (используется GET manage). */
 export interface CalendarEvent {
@@ -84,10 +116,11 @@ let calendarClientPromise: Promise<unknown> | null = null;
 async function getCalendarClient() {
   if (!calendarClientPromise) {
     calendarClientPromise = (async () => {
+      if (!saCreds) throw new Error('google_sa_not_configured');
       const { google } = await import('googleapis');
       const auth = new google.auth.JWT({
-        email: process.env.GOOGLE_SA_CLIENT_EMAIL,
-        key: (process.env.GOOGLE_SA_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+        email: saCreds.client_email,
+        key: saCreds.private_key,
         scopes: ['https://www.googleapis.com/auth/calendar'],
       });
       return google.calendar({ version: 'v3', auth });
@@ -126,6 +159,16 @@ function buildGoogleEventBody(evt: EventInput) {
       `\nprenotato dal sito`,
     start: { dateTime: evt.start, timeZone: CAL_TZ },
     end: { dateTime: evt.end, timeZone: CAL_TZ },
+    // Напоминания на календаре Marco: за день (email) и за 30 мин (popup).
+    // Клиент в attendees НЕ добавляется — service account без Google Workspace
+    // domain-wide delegation не имеет права рассылать invite-email (403).
+    reminders: {
+      useDefault: false,
+      overrides: [
+        { method: 'email', minutes: 24 * 60 },
+        { method: 'popup', minutes: 30 },
+      ],
+    },
     extendedProperties: {
       private: {
         source: SITE_SOURCE,

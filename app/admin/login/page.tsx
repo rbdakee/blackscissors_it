@@ -29,11 +29,6 @@ export default async function LoginPage() {
         <Suspense fallback={null}>
           <LoginForm locale={locale} />
         </Suspense>
-        <p className="ad-login-hint">
-          {t.auth.loginHintIntro}
-          <br />
-          <code>admin@local</code> / <code>blackscissors</code>
-        </p>
       </div>
     </main>
   );

@@ -8,7 +8,7 @@
     "bioIt": "Fade, scissor-work classico, barba a rasoio. Apre il salone nel 2008.",
     "bioEn": "Fades, classic scissor work, razor beard. Opened the shop in 2008.",
     "photoUrl": "",
-    "googleCalendarId": "dev-marco",
+    "googleCalendarId": "835ea4a5a2c7c47aa087cf4128ba7f5f39cf503ae0fe2ceaf221a2f1cd52594f@group.calendar.google.com",
     "calendarConnected": true,
     "workingHours": [
       { "weekday": 2, "start": "09:00", "end": "19:00" },
@@ -30,7 +30,7 @@
     "bioEn": "Balayage, platinum, cool blondes. Six years at the Milan colour school.",
     "photoUrl": "",
     "googleCalendarId": "dev-giulia",
-    "calendarConnected": true,
+    "calendarConnected": false,
     "workingHours": [
       { "weekday": 2, "start": "09:00", "end": "19:00" },
       { "weekday": 3, "start": "09:00", "end": "19:00" },
@@ -51,7 +51,7 @@
     "bioEn": "Texture cuts, undercut, traditional shave. Light hands, heavy humour.",
     "photoUrl": "",
     "googleCalendarId": "dev-luca",
-    "calendarConnected": true,
+    "calendarConnected": false,
     "workingHours": [
       { "weekday": 2, "start": "09:00", "end": "19:00" },
       { "weekday": 3, "start": "09:00", "end": "19:00" },
@@ -72,7 +72,7 @@
     "bioEn": "Women's cuts, editorial blow-dries, updos for events and shoots.",
     "photoUrl": "",
     "googleCalendarId": "dev-sara",
-    "calendarConnected": true,
+    "calendarConnected": false,
     "workingHours": [
       { "weekday": 2, "start": "09:00", "end": "19:00" },
       { "weekday": 3, "start": "09:00", "end": "19:00" },

@@ -58,7 +58,6 @@ export const dict = {
     auth: {
       logout: 'Esci',
       loginTitle: 'Accesso — Black Scissors Admin',
-      loginHintIntro: 'Accesso sviluppo:',
       email: 'E-mail',
       password: 'Password',
       signIn: 'Entra',
@@ -326,7 +325,6 @@ export const dict = {
     auth: {
       logout: 'Log out',
       loginTitle: 'Sign in — Black Scissors Admin',
-      loginHintIntro: 'Development login:',
       email: 'Email',
       password: 'Password',
       signIn: 'Sign in',

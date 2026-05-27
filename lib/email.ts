@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Booking, Service, Barber, Settings, Locale } from './types';
+import { buildBookingIcs } from './ics';
 
 interface MailContext {
   booking: Booking;
@@ -17,8 +18,20 @@ interface MailContext {
   previousStartAt?: string;
 }
 
+interface IcsAttachment {
+  filename: string;
+  content: string; // raw .ics text
+  method: 'REQUEST' | 'CANCEL';
+}
+
+/**
+ * Адрес отправителя для Resend. Если задан BOOKING_FROM_EMAIL — используем его
+ * (требуется верифицированный домен в Resend для прода). Иначе fallback на
+ * `onboarding@resend.dev` — Resend-овский тест-сендер, работает сразу, но шлёт
+ * ТОЛЬКО на email-адрес, под которым ты регистрировался в Resend (test mode).
+ */
 function fromEmail(): string {
-  return process.env.BOOKING_FROM_EMAIL || 'prenotazioni@blackscissors.local';
+  return process.env.BOOKING_FROM_EMAIL || 'Black Scissors <onboarding@resend.dev>';
 }
 
 function adminEmail(settings: Settings): string {
@@ -152,33 +165,57 @@ function customerReschedule(ctx: MailContext): RenderedMail {
 
 // ── Доставка ────────────────────────────────────────────────────────────────
 
-async function deliver(to: string, mail: RenderedMail): Promise<void> {
+async function deliver(
+  to: string,
+  mail: RenderedMail,
+  ics?: IcsAttachment,
+): Promise<void> {
   if (!to) return;
   if (!process.env.RESEND_API_KEY) {
     // DEV: лог в консоль вместо отправки.
     console.log(
       `\n──────── EMAIL (dev, not sent) ────────\n` +
         `To:      ${to}\n` +
-        `Subject: ${mail.subject}\n\n` +
-        `${mail.text}\n` +
+        `Subject: ${mail.subject}\n` +
+        (ics ? `Attachment: ${ics.filename} (METHOD:${ics.method})\n` : '') +
+        `\n${mail.text}\n` +
         `───────────────────────────────────────\n`
     );
     return;
   }
   const { Resend } = await import('resend');
   const resend = new Resend(process.env.RESEND_API_KEY);
-  await resend.emails.send({
+  // Resend ожидает attachments[].content в base64 (строка) или Buffer.
+  // Расширение .ics → Gmail / Apple Mail рендерят inline-карточку события с RSVP.
+  const attachments = ics
+    ? [
+        {
+          filename: ics.filename,
+          content: Buffer.from(ics.content, 'utf8').toString('base64'),
+        },
+      ]
+    : undefined;
+  const { error } = await resend.emails.send({
     from: fromEmail(),
     to,
     subject: mail.subject,
     text: mail.text,
+    ...(attachments ? { attachments } : {}),
   });
+  if (error) {
+    // Resend возвращает 4xx как { error } а не throw — пробрасываем чтобы видеть в логах.
+    throw new Error(`Resend error: ${error.name || ''} ${error.message || JSON.stringify(error)}`);
+  }
 }
 
 /** Обёртка: никогда не выбрасывает наружу (логирует ошибку и продолжает). */
-async function safeDeliver(to: string, mail: RenderedMail): Promise<void> {
+async function safeDeliver(
+  to: string,
+  mail: RenderedMail,
+  ics?: IcsAttachment,
+): Promise<void> {
   try {
-    await deliver(to, mail);
+    await deliver(to, mail, ics);
   } catch (err) {
     console.error('[email] delivery failed (ignored):', err);
   }
@@ -187,22 +224,37 @@ async function safeDeliver(to: string, mail: RenderedMail): Promise<void> {
 // ── Публичный API ──────────────────────────────────────────────────────────
 
 export async function sendBookingConfirmation(ctx: MailContext): Promise<void> {
+  const ics: IcsAttachment = {
+    filename: 'booking.ics',
+    method: 'REQUEST',
+    content: buildBookingIcs({ ...ctx, method: 'REQUEST', sequence: 0 }),
+  };
   await Promise.all([
-    safeDeliver(ctx.booking.customerEmail, customerConfirmation(ctx)),
+    safeDeliver(ctx.booking.customerEmail, customerConfirmation(ctx), ics),
     safeDeliver(adminEmail(ctx.settings), adminNotification(ctx, 'new')),
   ]);
 }
 
 export async function sendCancellation(ctx: MailContext): Promise<void> {
+  const ics: IcsAttachment = {
+    filename: 'booking-cancelled.ics',
+    method: 'CANCEL',
+    content: buildBookingIcs({ ...ctx, method: 'CANCEL', sequence: 1 }),
+  };
   await Promise.all([
-    safeDeliver(ctx.booking.customerEmail, customerCancellation(ctx)),
+    safeDeliver(ctx.booking.customerEmail, customerCancellation(ctx), ics),
     safeDeliver(adminEmail(ctx.settings), adminNotification(ctx, 'cancel')),
   ]);
 }
 
 export async function sendReschedule(ctx: MailContext): Promise<void> {
+  const ics: IcsAttachment = {
+    filename: 'booking-updated.ics',
+    method: 'REQUEST',
+    content: buildBookingIcs({ ...ctx, method: 'REQUEST', sequence: 1 }),
+  };
   await Promise.all([
-    safeDeliver(ctx.booking.customerEmail, customerReschedule(ctx)),
+    safeDeliver(ctx.booking.customerEmail, customerReschedule(ctx), ics),
     safeDeliver(adminEmail(ctx.settings), adminNotification(ctx, 'reschedule')),
   ]);
 }

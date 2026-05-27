@@ -156,6 +156,41 @@ export function barbersForService(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Маска телефона. Italian default: "+39 333 123 4567" (3-3-4).
+// Если пользователь начал с "+" и кода ≠ 39 — оставляем его код, локальную часть
+// также группируем по 3-3-4 (10 знаков max). Любой нечисловой ввод фильтруется.
+// ─────────────────────────────────────────────────────────────────────────────
+export function formatPhoneIt(raw: string): string {
+  if (!raw) return '';
+  const startsWithPlus = raw.trim().startsWith('+');
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return startsWithPlus ? '+' : '';
+
+  let cc = '+39';
+  let local = digits;
+  if (startsWithPlus) {
+    if (digits.startsWith('39')) {
+      cc = '+39';
+      local = digits.slice(2);
+    } else {
+      const ccLen = Math.min(3, digits.length);
+      cc = '+' + digits.slice(0, ccLen);
+      local = digits.slice(ccLen);
+    }
+  } else if (digits.startsWith('39') && digits.length > 10) {
+    local = digits.slice(2);
+  }
+
+  local = local.slice(0, 10);
+  const parts: string[] = [];
+  if (local.length > 0) parts.push(local.slice(0, 3));
+  if (local.length > 3) parts.push(local.slice(3, 6));
+  if (local.length > 6) parts.push(local.slice(6, 10));
+
+  return parts.length ? `${cc} ${parts.join(' ')}` : cc;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // .ics генерация на клиенте.
 // ─────────────────────────────────────────────────────────────────────────────
 function icsDate(iso: string): string {

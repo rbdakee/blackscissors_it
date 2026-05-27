@@ -24,6 +24,7 @@ import {
   makeBookingFormSchema,
   buildIcs,
   downloadIcs,
+  formatPhoneIt,
   type DayCell,
   type AvailabilitySlot,
   type AvailabilityResponse,
@@ -651,9 +652,14 @@ export function BookingModal() {
                 <label htmlFor="bk-phone">{t('details.phone')}</label>
                 <input
                   id="bk-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder={t('details.phonePlaceholder')}
                   value={form.phone}
-                  onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                  onChange={(e) =>
+                    setForm((f) => ({ ...f, phone: formatPhoneIt(e.target.value) }))
+                  }
                 />
               </div>
               <div className="field">

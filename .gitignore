@@ -25,9 +25,17 @@ yarn-error.log*
 .env.local
 .env*.local
 
+# google service account keys (secrets — never commit)
+*-gapi.json
+*service-account*.json
+google-credentials*.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 # dev-only mutable data (mock calendar bookings)
 /data/dev-bookings.json
+
+# .ics files downloaded during manual testing (booking "Save to calendar")
+/*.ics
