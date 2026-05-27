@@ -25,12 +25,22 @@ const KEYS = {
 /**
  * Fetch a value from KV; if absent, persist the seed and return it.
  * This ensures a fresh KV store is self-initialising on first read.
+ *
+ * Resilience: если KV сам отваливается (auth/network/quotа) — отдаём bundled
+ * seed чтобы публичные страницы не падали с server-side exception. Админка
+ * в этом случае не сможет сохранять (saveXxx тоже бросит), но read-only сайт
+ * продолжит работать.
  */
 async function getOrSeed<T>(key: string, seed: T): Promise<T> {
-  const cached = await kv.get<T>(key);
-  if (cached !== null && cached !== undefined) return cached;
-  await kv.set(key, seed);
-  return seed;
+  try {
+    const cached = await kv.get<T>(key);
+    if (cached !== null && cached !== undefined) return cached;
+    await kv.set(key, seed);
+    return seed;
+  } catch (err) {
+    console.error(`[kv] getOrSeed(${key}) failed, returning bundled seed:`, err);
+    return seed;
+  }
 }
 
 export const kvStore: Store = {
