@@ -29,9 +29,9 @@ export async function TopBar() {
           {statusLabel}
         </div>
         <div className="util-right">
-          <a href={telHref}>{phone}</a>
-          <span>·</span>
-          <a href="#location">{address}</a>
+          <a href={telHref} className="util-phone">{phone}</a>
+          <span className="util-sep">·</span>
+          <a href="#location" className="util-address">{address}</a>
           <LangSwitcher />
         </div>
       </div>
