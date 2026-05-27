@@ -7,11 +7,23 @@
 
 import { SignJWT, jwtVerify, errors as joseErrors } from 'jose';
 
-const SECRET = process.env.BOOKING_TOKEN_SECRET || 'dev-booking-secret-change-me';
+const DEV_BOOKING_SECRET = 'dev-booking-secret-change-me';
 const ALG = 'HS256';
 
+// secretKey() reads BOOKING_TOKEN_SECRET at call-time (not module load) so the
+// production guard throws only during request handling, not during `next build`.
 function secretKey(): Uint8Array {
-  return new TextEncoder().encode(SECRET);
+  const secret = process.env.BOOKING_TOKEN_SECRET || DEV_BOOKING_SECRET;
+  if (
+    process.env.NODE_ENV === 'production' &&
+    (!secret || secret === DEV_BOOKING_SECRET)
+  ) {
+    throw new Error(
+      '[token] BOOKING_TOKEN_SECRET is not set or still uses the dev default. ' +
+        'Set BOOKING_TOKEN_SECRET to a strong random string in your production environment.'
+    );
+  }
+  return new TextEncoder().encode(secret);
 }
 
 export interface ManageTokenPayload {

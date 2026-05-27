@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'bad_request' }, { status: 400 });
   }
 
-  if (!checkCredentials(email, password)) {
+  if (!(await checkCredentials(email, password))) {
     return NextResponse.json({ error: 'invalid_credentials' }, { status: 401 });
   }
 

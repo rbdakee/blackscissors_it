@@ -1,23 +1,72 @@
+import { kv } from '@vercel/kv';
 import type { Store } from './store';
+import type { Barber, Service, Review, Closure, Settings } from './types';
 
-// Скелет KV-хранилища (Vercel KV / Upstash). Реализуется в деплой-фазе.
-// Чтобы не тянуть @vercel/kv в dev, реальная реализация добавляется позже.
-function notImplemented(): never {
-  throw new Error(
-    'KV store not implemented yet. Configure @vercel/kv and implement lib/store.kv.ts, ' +
-      'or unset KV_REST_API_URL to use the dev JSON store.'
-  );
+// Static seed imports — bundled at build time; safe on read-only Vercel filesystem.
+import barbersSeed from '../data/seed/barbers.json';
+import servicesSeed from '../data/seed/services.json';
+import reviewsSeed from '../data/seed/reviews.json';
+import closuresSeed from '../data/seed/closures.json';
+import settingsSeed from '../data/seed/settings.json';
+
+// Namespaced Redis keys.
+const KEYS = {
+  barbers: 'bs:barbers',
+  services: 'bs:services',
+  reviews: 'bs:reviews',
+  closures: 'bs:closures',
+  settings: 'bs:settings',
+} as const;
+
+/**
+ * Fetch a value from KV; if absent, persist the seed and return it.
+ * This ensures a fresh KV store is self-initialising on first read.
+ */
+async function getOrSeed<T>(key: string, seed: T): Promise<T> {
+  const cached = await kv.get<T>(key);
+  if (cached !== null && cached !== undefined) return cached;
+  await kv.set(key, seed);
+  return seed;
 }
 
 export const kvStore: Store = {
-  getBarbers: notImplemented,
-  saveBarbers: notImplemented,
-  getServices: notImplemented,
-  saveServices: notImplemented,
-  getReviews: notImplemented,
-  saveReviews: notImplemented,
-  getClosures: notImplemented,
-  saveClosures: notImplemented,
-  getSettings: notImplemented,
-  saveSettings: notImplemented,
+  // ── Barbers ────────────────────────────────────────────────────────────────
+  getBarbers: () =>
+    getOrSeed<Barber[]>(KEYS.barbers, barbersSeed as Barber[]),
+
+  saveBarbers: async (b: Barber[]) => {
+    await kv.set(KEYS.barbers, b);
+  },
+
+  // ── Services ───────────────────────────────────────────────────────────────
+  getServices: () =>
+    getOrSeed<Service[]>(KEYS.services, servicesSeed as Service[]),
+
+  saveServices: async (s: Service[]) => {
+    await kv.set(KEYS.services, s);
+  },
+
+  // ── Reviews ────────────────────────────────────────────────────────────────
+  getReviews: () =>
+    getOrSeed<Review[]>(KEYS.reviews, reviewsSeed as Review[]),
+
+  saveReviews: async (r: Review[]) => {
+    await kv.set(KEYS.reviews, r);
+  },
+
+  // ── Closures ───────────────────────────────────────────────────────────────
+  getClosures: () =>
+    getOrSeed<Closure[]>(KEYS.closures, closuresSeed as Closure[]),
+
+  saveClosures: async (c: Closure[]) => {
+    await kv.set(KEYS.closures, c);
+  },
+
+  // ── Settings ───────────────────────────────────────────────────────────────
+  getSettings: () =>
+    getOrSeed<Settings>(KEYS.settings, settingsSeed as Settings),
+
+  saveSettings: async (s: Settings) => {
+    await kv.set(KEYS.settings, s);
+  },
 };
