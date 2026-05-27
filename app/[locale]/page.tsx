@@ -34,8 +34,10 @@ export default async function HomePage({
   ]);
 
   const catalog: BookingCatalog = {
-    services,
-    barbers,
+    // Only active records are bookable (inactive services/barbers must never reach
+    // the booking modal). Landing sections already filter active independently.
+    services: services.filter((s) => s.active),
+    barbers: barbers.filter((b) => b.active),
     settings: {
       slotStepMin: settings.slotStepMin,
       leadTimeMin: settings.leadTimeMin,

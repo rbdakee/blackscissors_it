@@ -10,14 +10,13 @@ import {
   freebusy,
   deleteEvent,
   patchEvent,
-  listSiteEvents,
   type CalendarEvent,
 } from '@/lib/google-calendar';
 import { computeAvailability } from '@/lib/availability';
 import { verifyManageToken, signManageToken } from '@/lib/token';
 import { manageActionSchema, flattenIssues } from '@/lib/validation';
 import { sendCancellation, sendReschedule } from '@/lib/email';
-import type { Booking, Service, Barber } from '@/lib/types';
+import type { Booking, Service } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 

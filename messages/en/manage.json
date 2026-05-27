@@ -8,7 +8,7 @@
   "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   "details": {
     "service": "Service",
-    "barber": "Stylist",
+    "barber": "Barber",
     "when": "When",
     "duration": "Duration",
     "where": "Where",
