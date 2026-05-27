@@ -10,12 +10,16 @@ import closuresSeed from '../data/seed/closures.json';
 import settingsSeed from '../data/seed/settings.json';
 
 // Namespaced Redis keys.
+// v2 namespace — после деплоя с реальным Google calendar ID для Marco. Старые
+// 'bs:*' ключи в KV содержали seed с 'dev-marco' (фейковый календарь), что
+// валило freebusy. Бамп namespace заставляет KV пересоздать значения из
+// свежего bundled JSON.
 const KEYS = {
-  barbers: 'bs:barbers',
-  services: 'bs:services',
-  reviews: 'bs:reviews',
-  closures: 'bs:closures',
-  settings: 'bs:settings',
+  barbers: 'bs:v2:barbers',
+  services: 'bs:v2:services',
+  reviews: 'bs:v2:reviews',
+  closures: 'bs:v2:closures',
+  settings: 'bs:v2:settings',
 } as const;
 
 /**
