@@ -32,10 +32,18 @@ export default async function DashboardPage() {
   const horizon = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
   const activeBarbers = barbers.filter((b) => b.active);
+  // Одна сломанная привязка к Google-календарю не должна валить всю админку.
+  // Логируем и возвращаем [] для проблемного мастера.
   const lists = await Promise.all(
-    activeBarbers.map((b) =>
-      b.googleCalendarId ? listSiteEvents(b.googleCalendarId, nowISO, horizon) : Promise.resolve([])
-    )
+    activeBarbers.map(async (b) => {
+      if (!b.googleCalendarId) return [];
+      try {
+        return await listSiteEvents(b.googleCalendarId, nowISO, horizon);
+      } catch (err) {
+        console.error(`[admin dashboard] listSiteEvents failed for barber=${b.id} calendar=${b.googleCalendarId}:`, err);
+        return [];
+      }
+    })
   );
 
   const bookings: Booking[] = lists
