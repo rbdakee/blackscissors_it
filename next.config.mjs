@@ -34,6 +34,15 @@ const nextConfig = {
   // which breaks module tracing/resolution. See the multiple-lockfiles warning.
   outputFileTracingRoot: __dirname,
 
+  // Принудительно положить эти директории в каждую serverless-функцию.
+  // Next.js не трейсит файлы читаемые через readdirSync/readFileSync с динамическим
+  // путём (process.cwd()-based) → ENOENT на Vercel.
+  // - messages/**: next-intl loadMessages (см. i18n/request.ts)
+  // - data/seed/**: lib/store.dev.ts fallback (страховка, плюс есть static imports)
+  outputFileTracingIncludes: {
+    '/**/*': ['./messages/**/*', './data/seed/**/*'],
+  },
+
   // Remove the `X-Powered-By: Next.js` response header.
   poweredByHeader: false,
 

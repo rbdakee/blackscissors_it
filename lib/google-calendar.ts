@@ -38,6 +38,22 @@ const CAL_TZ = process.env.GOOGLE_CALENDAR_TIMEZONE || 'Europe/Rome';
 const SITE_SOURCE = 'blackscissors-site';
 
 /**
+ * Нормализует PEM-ключ: убирает кавычки которые могли остаться от .env-файла,
+ * разворачивает литерал "\n" в реальные переносы. Без этого Node OpenSSL падает
+ * с ERR_OSSL_UNSUPPORTED при попытке подписи JWT.
+ */
+function normalizePrivateKey(raw: string): string {
+  let k = raw.trim();
+  if (
+    (k.startsWith('"') && k.endsWith('"')) ||
+    (k.startsWith("'") && k.endsWith("'"))
+  ) {
+    k = k.slice(1, -1);
+  }
+  return k.replace(/\\n/g, '\n');
+}
+
+/**
  * Креды service account из ENV. Поддерживаются два варианта:
  *  1) GOOGLE_SA_JSON — весь JSON-ключ файла одним полем (удобно для Vercel).
  *  2) GOOGLE_SA_CLIENT_EMAIL + GOOGLE_SA_PRIVATE_KEY — раздельно (legacy).
@@ -51,8 +67,7 @@ function getServiceAccountCreds(): { client_email: string; private_key: string }
       if (parsed.client_email && parsed.private_key) {
         return {
           client_email: parsed.client_email,
-          // JSON.parse уже превратил "\n" в реальные переносы — replace на всякий случай (no-op если уже ок).
-          private_key: parsed.private_key.replace(/\\n/g, '\n'),
+          private_key: normalizePrivateKey(parsed.private_key),
         };
       }
     } catch (err) {
@@ -62,7 +77,7 @@ function getServiceAccountCreds(): { client_email: string; private_key: string }
   const email = process.env.GOOGLE_SA_CLIENT_EMAIL;
   const key = process.env.GOOGLE_SA_PRIVATE_KEY;
   if (email && key) {
-    return { client_email: email, private_key: key.replace(/\\n/g, '\n') };
+    return { client_email: email.trim(), private_key: normalizePrivateKey(key) };
   }
   return null;
 }
